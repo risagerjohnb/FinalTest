@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://s12apgyh3p2c"]
+
+[ext_resource type="PackedScene" uid="uid://dxkpf5jouw1k8" path="res://scenes_and_scripts/apartment_level.tscn" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://bhb1vpc04dg58" path="res://scenes_and_scripts/game.gd" id="1_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://cxe7vj60170p8" path="res://scenes_and_scripts/computer_store_level.tscn" id="2_feb5d"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="5_e00km"]
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_fc0e3")
+
+[node name="ApartmentLevel" parent="." instance=ExtResource("1_e2o6t")]
+
+[node name="ComputerStoreLevel" parent="." instance=ExtResource("2_feb5d")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="InteractLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Press \"E\" to interact"
+
+[node name="BoxContainer" type="BoxContainer" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="TaskLabel" type="Label" parent="CanvasLayer/BoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Interact with your computer"
+
+[node name="ProtoController" parent="." instance=ExtResource("5_e00km")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9262376, 0)
+can_jump = false

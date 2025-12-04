@@ -1,0 +1,104 @@
+[gd_scene load_steps=4 format=3 uid="uid://k8tatf5swf1v"]
+
+[ext_resource type="Script" uid="uid://ds3wc6lf5tcgx" path="res://minigames/typing_minigame.gd" id="1_88j3i"]
+[ext_resource type="Texture2D" uid="uid://tk2vdyct7428" path="res://assets/block_quotes_single_example.png" id="2_754ye"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_88j3i"]
+bg_color = Color(0.15686275, 0.16862746, 0.1882353, 1)
+
+[node name="TypingMinigame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_88j3i")
+
+[node name="BlockQuotesSingleExample" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.52900004
+anchor_top = 0.528
+anchor_right = 0.52900004
+anchor_bottom = 0.528
+offset_left = -365.1801
+offset_top = -173.73999
+offset_right = 253.81995
+offset_bottom = 113.26001
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1785138, 1.2142857)
+texture = ExtResource("2_754ye")
+
+[node name="TextureRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.532
+anchor_top = 0.56200004
+anchor_right = 0.532
+anchor_bottom = 0.56200004
+offset_left = -285.44
+offset_top = -40.960022
+offset_right = 284.56
+offset_bottom = 40.039978
+size_flags_horizontal = 4
+color = Color(0.11764706, 0.12941177, 0.14117648, 1)
+
+[node name="UserinputLineEdit" type="LineEdit" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.49800003
+anchor_top = 0.652
+anchor_right = 0.49800003
+anchor_bottom = 0.652
+offset_left = -231.16003
+offset_top = -18.160034
+offset_right = 229.83997
+offset_bottom = 18.839966
+theme_override_styles/normal = SubResource("StyleBoxFlat_88j3i")
+placeholder_text = "Message"
+caret_blink = true
+
+[node name="MessageLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.532
+anchor_top = 0.56200004
+anchor_right = 0.532
+anchor_bottom = 0.56200004
+offset_left = -275.44
+offset_top = -32.960022
+offset_right = 276.56
+offset_bottom = 34.039978
+text = "MessageLabel"
+autowrap_mode = 2
+text_overrun_behavior = 1
+
+[node name="WordLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.512
+anchor_top = 0.62200004
+anchor_right = 0.512
+anchor_bottom = 0.62200004
+offset_left = -228.04004
+offset_top = -8.760071
+offset_right = 229.95996
+offset_bottom = 8.239929
+theme_override_colors/font_color = Color(0.3703083, 0.7184997, 0.31320816, 1)
+text = "wordlabel"
+autowrap_mode = 2
+
+[node name="TypeThisLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36600003
+anchor_top = 0.62200004
+anchor_right = 0.36600003
+anchor_bottom = 0.62200004
+offset_left = -43.72003
+offset_top = -8.760071
+offset_right = 45.27997
+offset_bottom = 8.239929
+text = "type this ->"

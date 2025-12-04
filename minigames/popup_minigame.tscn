@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://w627adlpaehk"]
+
+[ext_resource type="Script" uid="uid://bsjusr5231omw" path="res://minigames/popup_minigame.gd" id="1_5s7mg"]
+[ext_resource type="Texture2D" uid="uid://djdx18ngej1r4" path="res://assets/discord-notification-pop-up-on-pc-disappears-after-a-few-v0-eox7kprf8mge1.png" id="2_gf0l2"]
+
+[node name="PopupMinigame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5s7mg")
+
+[node name="DiscordNotification" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.485
+anchor_top = 0.551
+anchor_right = 0.485
+anchor_bottom = 0.551
+offset_left = -182.20001
+offset_top = -60.080017
+offset_right = 181.79999
+offset_bottom = 60.919983
+texture = ExtResource("2_gf0l2")
+metadata/_edit_use_anchors_ = true
+
+[node name="TitleLabel" type="Label" parent="DiscordNotification"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6
+anchor_top = 0.814
+anchor_right = 0.6
+anchor_bottom = 0.814
+offset_left = -127.40001
+offset_top = -16.494003
+offset_right = 127.59999
+offset_bottom = 16.505997
+size_flags_horizontal = 0
+text = "TitleLabel"
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="DiscordNotification"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.929
+anchor_top = 0.194
+anchor_right = 0.929
+anchor_bottom = 0.194
+offset_left = -14.156006
+offset_top = -12.474001
+offset_right = 13.843994
+offset_bottom = 12.525999
+size_flags_horizontal = 4
+text = "X"
+
+[connection signal="pressed" from="DiscordNotification/CloseButton" to="." method="_on_close_button_pressed"]

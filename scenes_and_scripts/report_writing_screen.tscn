@@ -1,0 +1,79 @@
+[gd_scene load_steps=5 format=3 uid="uid://544w3bxlg1xu"]
+
+[ext_resource type="Script" uid="uid://4bpkic4qab06" path="res://scenes_and_scripts/report_writing_screen.gd" id="1_hrm0e"]
+[ext_resource type="Texture2D" uid="uid://6hydk2ahj5us" path="res://assets/desktopimage.jpg" id="1_t4ref"]
+[ext_resource type="Texture2D" uid="uid://bltuk755k7sde" path="res://assets/word.png" id="2_hrm0e"]
+[ext_resource type="Texture2D" uid="uid://bodr6hgcluic1" path="res://assets/blankdocument1.png" id="4_11wo2"]
+
+[node name="ReportWritingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hrm0e")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_t4ref")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.5
+offset_top = -38.5
+offset_right = 26.5
+offset_bottom = 38.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WurdButton" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_hrm0e")
+
+[node name="WurdLabel" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(75, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Microsoft Wurd"
+autowrap_mode = 2
+
+[node name="WurdDocument" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 560.0
+offset_top = 314.0
+offset_right = 1360.0
+offset_bottom = 874.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_11wo2")
+
+[node name="LineEdit" type="LineEdit" parent="WurdDocument"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.47700003
+anchor_top = 0.47900003
+anchor_right = 0.47700003
+anchor_bottom = 0.47900003
+offset_left = -249.60004
+offset_top = -15.240021
+offset_right = 250.39996
+offset_bottom = 15.759979
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="VBoxContainer/WurdButton" to="." method="_on_wurd_button_pressed"]
+[connection signal="text_submitted" from="WurdDocument/LineEdit" to="." method="_on_line_edit_text_submitted"]
