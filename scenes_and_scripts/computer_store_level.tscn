@@ -1,10 +1,12 @@
-[gd_scene load_steps=13 format=3 uid="uid://baoxpaqq3ru75"]
+[gd_scene load_steps=17 format=3 uid="uid://baoxpaqq3ru75"]
 
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_2k0wd"]
 [ext_resource type="Script" uid="uid://ccgepyvp70kmb" path="res://scenes_and_scripts/computer_store_level.gd" id="1_xir8j"]
 [ext_resource type="PackedScene" uid="uid://cj6r2thl13uoo" path="res://assets/PSX Computer asset pack/fbx/computer.fbx" id="3_57n4d"]
 [ext_resource type="PackedScene" uid="uid://c51now14ekadv" path="res://assets/PSX Computer asset pack/fbx/CrtMonitor.fbx" id="4_ecbxk"]
 [ext_resource type="PackedScene" uid="uid://dbg3nnjcgw7u5" path="res://assets/PSX Computer asset pack/fbx/keyboard.fbx" id="5_6unxg"]
+[ext_resource type="PackedScene" uid="uid://cveacp2ptgxn0" path="res://assets/Characters_psx/Models/Male/Character_32.fbx" id="6_csqb1"]
+[ext_resource type="Script" uid="uid://ccrlhfxmyx4hd" path="res://scenes_and_scripts/enemy_area_3d.gd" id="7_pjanj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jdq6g"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -14,29 +16,34 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_jdq6g")
 
 [sub_resource type="Environment" id="Environment_3qhk1"]
-background_mode = 2
+background_mode = 1
 sky = SubResource("Sky_2k0wd")
 tonemap_mode = 2
-glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hqphl"]
+size = Vector3(0.66845703, 2.0666885, 2.038025)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lr2fv"]
 size = Vector3(2.2574463, 4.9978027, 1.164917)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_csqb1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pjanj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hjkuu"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_csqb1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f3vn5"]
+size = Vector3(3.475872, 5.1986694, 1.6246948)
+
 [node name="ComputerStoreLevel" type="Node3D"]
 script = ExtResource("1_xir8j")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 12.231384, 0)
-light_color = Color(0.112888634, 0.112888634, 0.112888634, 1)
-light_energy = 9.25
+transform = Transform3D(-0.97476125, -0.009348742, 0.22305425, 0, 0.99912286, 0.041875653, -0.22325006, 0.040818762, -0.9739062, 0, 0, 0)
+light_color = Color(0.98039216, 0.8392157, 0.64705884, 1)
+light_energy = 0.1
 shadow_enabled = true
-directional_shadow_max_distance = 280.0
+directional_shadow_max_distance = 163.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_3qhk1")
@@ -46,58 +53,75 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3862305, 0, 7.9336243)
 use_collision = true
 size = Vector3(27.77246, 0.5, 30.867249)
 
+[node name="Roof" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3862305, 6.253192, 7.9336243)
+visible = false
+use_collision = true
+size = Vector3(27.77246, 0.5, 30.867249)
+
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2457213, 2.344968, 4.845886)
 use_collision = true
 
 [node name="Wall1" type="CSGBox3D" parent="CSGCombiner3D"]
 use_collision = true
-size = Vector3(0.5, 5, 24.643188)
+size = Vector3(0.5, 7.5, 24.643188)
 
 [node name="Wall6" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.743585, 0, 2.1654358)
 use_collision = true
-size = Vector3(0.5, 5, 20.312317)
+size = Vector3(0.5, 7.5, 20.312317)
 
 [node name="Wall7" type="CSGBox3D" parent="CSGCombiner3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.945705, 0, 1.6688309)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.945705, 0, 3.874874)
 use_collision = true
-size = Vector3(0.5, 5, 27.424759)
+size = Vector3(0.5, 7.5, 23.012672)
+
+[node name="Wall8" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.969141, 0, -9.739086)
+use_collision = true
+size = Vector3(0.5, 7.5, 4.2692246)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGCombiner3D/Wall8" groups=["Pushable"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCombiner3D/Wall8/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16577148, -0.10177231, 0.8939514)
+shape = SubResource("BoxShape3D_hqphl")
 
 [node name="Wall5" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.016325, 0, 2.9916077)
 use_collision = true
-size = Vector3(0.5, 5, 30.626404)
+size = Vector3(0.5, 7.5, 30.626404)
 
 [node name="Wall2" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.489225, 0, 3.004425)
 use_collision = true
-size = Vector3(0.5, 5, 30.652039)
+size = Vector3(0.5, 7.5, 30.652039)
 
 [node name="Wall3" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.277784, 0, 2.3532133)
 use_collision = true
-size = Vector3(0.5, 5, 15)
+size = Vector3(0.5, 7.5, 15)
 
 [node name="Wall9" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.3988166, 0, 12.038235)
 use_collision = true
-size = Vector3(0.5, 5, 18.757935)
+size = Vector3(0.5, 7.5, 18.757935)
 
 [node name="Wall11" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6566052, 0, 15.02301)
 use_collision = true
-size = Vector3(0.5, 5, 21.340881)
+size = Vector3(0.5, 7.5, 21.340881)
 
 [node name="Wall10" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.7533698, 0, 18.024738)
 use_collision = true
-size = Vector3(0.5, 5, 28.048828)
+size = Vector3(0.5, 7.5, 28.048828)
 
 [node name="Wall4" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.78605413, 0, -12.081345)
 use_collision = true
-size = Vector3(0.5, 5, 27.98346)
+size = Vector3(0.5, 7.5, 27.98346)
 
 [node name="Shelf3" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.762159, -1.0772095, -11.70151)
@@ -167,40 +191,140 @@ operation = 2
 use_collision = true
 size = Vector3(1.0582886, 0.84838486, 0.83117676)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.743193, 3.2275722, -3.7774162)
+light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
+light_energy = 1.762
+omni_range = 12.32
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.743193, 3.2275722, 6.5221977)
+light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
+light_energy = 1.762
+omni_range = 12.32
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8210988, 3.2275722, 0.37214947)
+light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
+light_energy = 1.762
+omni_range = 12.32
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.174352, 3.2275722, -8.5843315)
+light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
+light_energy = 1.762
+omni_range = 12.32
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.174352, 3.2275722, 13.565353)
+light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
+light_energy = 1.762
+omni_range = 12.32
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.524143, 3.2275722, 16.729218)
+light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
+light_energy = 1.762
+omni_range = 12.32
+
 [node name="Door" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3693514, 1.8070679, -7.204751)
 use_collision = true
 size = Vector3(1.9932861, 4.6141357, 0.83117676)
 
-[node name="DoorActivator" type="StaticBody3D" parent="Door"]
+[node name="DoorActivator" type="StaticBody3D" parent="Door" groups=["ChangeScene"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door/DoorActivator"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0524292, 0, 0.082458496)
 shape = SubResource("BoxShape3D_lr2fv")
 
-[node name="computer" parent="." instance=ExtResource("3_57n4d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.41492, 1.8066502, -5.809848)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="computer"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="computer/StaticBody3D"]
-shape = SubResource("BoxShape3D_csqb1")
-
 [node name="CrtMonitor" parent="." instance=ExtResource("4_ecbxk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8674774, 1.385221, -6.1459274)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="CrtMonitor"]
+[node name="StaticBody3D" type="StaticBody3D" parent="CrtMonitor" groups=["Collect"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CrtMonitor/StaticBody3D"]
 shape = SubResource("BoxShape3D_pjanj")
 
+[node name="SpotLight3D" type="SpotLight3D" parent="CrtMonitor"]
+transform = Transform3D(1, 0, 0, 0, 0.004258576, 0.99999094, 0, -0.99999094, 0.004258576, 0.043158054, 2.7122474, -0.10396719)
+light_color = Color(1, 1, 0.4117647, 1)
+
 [node name="keyboard" parent="." instance=ExtResource("5_6unxg")]
 transform = Transform3D(-0.0132640675, 0, 0.99991214, 0, 1, 0, -0.99991214, 0, -0.0132640675, -3.572053, 0.95418227, 16.009834)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="keyboard"]
+[node name="StaticBody3D" type="StaticBody3D" parent="keyboard" groups=["Collect"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="keyboard/StaticBody3D"]
 shape = SubResource("BoxShape3D_hjkuu")
 
-[node name="ProtoController" parent="." instance=ExtResource("1_2k0wd")]
+[node name="SpotLight3D" type="SpotLight3D" parent="keyboard"]
+transform = Transform3D(0.9999999, 9.313226e-10, -3.637979e-12, 0, 0.0042585754, 0.99999094, 9.313226e-10, -0.9999908, 0.0042585745, -0.35625362, 2.7122474, 0.18954444)
+light_color = Color(1, 1, 0.4117647, 1)
+
+[node name="computer" parent="." instance=ExtResource("3_57n4d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.41492, 1.8066502, -5.809848)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="computer" groups=["Collect"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="computer/StaticBody3D"]
+shape = SubResource("BoxShape3D_csqb1")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="computer"]
+transform = Transform3D(1, 0, 0, 0, 0.004258576, 0.99999094, 0, -0.99999094, 0.004258576, -0.36956978, 2.7122474, 1.1932683)
+light_color = Color(1, 1, 0.4117647, 1)
+
+[node name="ProtoController" parent="." groups=["Player"] instance=ExtResource("1_2k0wd")]
 transform = Transform3D(-0.9997926, 0, -0.020366604, 0, 1, 0, 0.020366604, 0, -0.9997926, 5.30451, 0.24999905, -4.9915476)
+
+[node name="Character_33" parent="." instance=ExtResource("6_csqb1")]
+transform = Transform3D(-0.9998834, 0, 0.015270983, 0, 1, 0, -0.015270983, 0, -0.9998834, -0.11325073, 0.268738, 5.9735727)
+
+[node name="EnemyArea3D" type="Area3D" parent="." groups=["Enemies"]]
+transform = Transform3D(-0.9998834, 0, 0.015270983, 0, 1, 0, -0.015270983, 0, -0.9998834, -18.390713, 0.268738, 20.644539)
+script = ExtResource("7_pjanj")
+
+[node name="Character_32" parent="EnemyArea3D" instance=ExtResource("6_csqb1")]
+
+[node name="Skeleton3D" parent="EnemyArea3D/Character_32" index="0"]
+bones/1/position = Vector3(-0.026592575, 0.21950805, -1.3430554e-17)
+bones/2/position = Vector3(-5.551115e-17, 0.25796556, 0)
+bones/2/rotation = Quaternion(-1.26358366e-20, -9.060427e-28, 7.170418e-08, 1)
+bones/3/position = Vector3(-2.7755576e-17, 0.2948175, 0)
+bones/3/rotation = Quaternion(-1.540744e-32, 1.6867238e-33, 0, 1)
+bones/5/position = Vector3(0.04909356, 0.1354663, 2.4801125e-17)
+bones/8/position = Vector3(-1.6653345e-16, 0.2771206, 0)
+bones/9/position = Vector3(5.551115e-17, 0.6043815, 0)
+bones/10/position = Vector3(-8.326673e-17, 0.6671989, -2.220446e-16)
+bones/11/position = Vector3(0, 0.12134539, 2.220446e-16)
+bones/12/position = Vector3(2.7755576e-17, 0.09288672, 1.110223e-16)
+bones/12/rotation = Quaternion(-7.70372e-34, -6.938894e-18, -2.1684043e-18, 1)
+bones/13/rotation = Quaternion(1.7347235e-18, -1.0408341e-17, 6.505213e-19, 1)
+bones/16/position = Vector3(-1.110223e-16, 0.2771206, 0)
+bones/17/position = Vector3(5.551115e-17, 0.6042987, 2.220446e-16)
+bones/18/position = Vector3(-5.89806e-17, 0.6667483, -2.220446e-16)
+bones/19/position = Vector3(5.551115e-17, 0.10331344, 2.220446e-16)
+bones/20/position = Vector3(0, 0.09710455, 2.7755576e-16)
+bones/20/rotation = Quaternion(-6.6136333e-18, 1.540744e-33, -1.7347235e-18, 1)
+bones/21/rotation = Quaternion(-1.07336015e-16, 3.469447e-18, -9.540979e-18, 1)
+bones/24/position = Vector3(-1.3877788e-17, 1.094455, 0)
+bones/25/position = Vector3(-2.7755576e-17, 1.0784601, 0)
+bones/26/position = Vector3(0, 0.37852043, -4.1633363e-17)
+bones/29/position = Vector3(-1.3877788e-17, 1.0943725, 5.551115e-17)
+bones/30/position = Vector3(1.3877788e-16, 1.07841, 0)
+bones/31/position = Vector3(1.110223e-16, 0.37774098, 1.3877788e-17)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15575027, 2.0993347, 0.020971298)
+shape = SubResource("BoxShape3D_f3vn5")
+
+[node name="Timer" type="Timer" parent="EnemyArea3D"]
+wait_time = 10.0
+one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="body_entered" from="EnemyArea3D" to="EnemyArea3D" method="_on_body_entered"]
+[connection signal="timeout" from="EnemyArea3D/Timer" to="EnemyArea3D" method="_on_timer_timeout"]
+
+[editable path="EnemyArea3D/Character_32"]

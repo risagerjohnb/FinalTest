@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://544w3bxlg1xu"]
+[gd_scene load_steps=7 format=3 uid="uid://544w3bxlg1xu"]
 
 [ext_resource type="Script" uid="uid://4bpkic4qab06" path="res://scenes_and_scripts/report_writing_screen.gd" id="1_hrm0e"]
 [ext_resource type="Texture2D" uid="uid://6hydk2ahj5us" path="res://assets/desktopimage.jpg" id="1_t4ref"]
 [ext_resource type="Texture2D" uid="uid://bltuk755k7sde" path="res://assets/word.png" id="2_hrm0e"]
 [ext_resource type="Texture2D" uid="uid://bodr6hgcluic1" path="res://assets/blankdocument1.png" id="4_11wo2"]
+[ext_resource type="AudioStream" uid="uid://df8wlj8gs1vyc" path="res://assets/InteractableSounds/computer/Typing.wav" id="5_2fiwy"]
+[ext_resource type="AudioStream" uid="uid://b58q5qgw38h23" path="res://assets/WinXp/Sounds/Windows XP Start.wav" id="6_vxvid"]
 
 [node name="ReportWritingScreen" type="Control"]
 layout_mode = 3
@@ -61,19 +63,28 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_11wo2")
 
-[node name="LineEdit" type="LineEdit" parent="WurdDocument"]
+[node name="StartWritingButton" type="Button" parent="WurdDocument"]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.47700003
-anchor_top = 0.47900003
-anchor_right = 0.47700003
-anchor_bottom = 0.47900003
-offset_left = -249.60004
-offset_top = -15.240021
-offset_right = 250.39996
-offset_bottom = 15.759979
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.5
+offset_top = -15.5
+offset_right = 53.5
+offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_default_cursor_shape = 2
+text = "Start Writing"
+
+[node name="TypingAudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_2fiwy")
+bus = &"Sound Effects"
+
+[node name="WindowsStartAudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_vxvid")
 
 [connection signal="pressed" from="VBoxContainer/WurdButton" to="." method="_on_wurd_button_pressed"]
-[connection signal="text_submitted" from="WurdDocument/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="pressed" from="WurdDocument/StartWritingButton" to="." method="_on_start_writing_button_pressed"]

@@ -1,6 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://bs72ogkvdd7d6"]
+[gd_scene load_steps=10 format=3 uid="uid://bs72ogkvdd7d6"]
 
 [ext_resource type="Script" uid="uid://cx53k3poufp0b" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
+[ext_resource type="AudioStream" uid="uid://dd7hathyxhqb3" path="res://assets/InteractableSounds/food/Bite.wav" id="2_wr06p"]
+[ext_resource type="AudioStream" uid="uid://chbfotr03fyco" path="res://assets/InteractableSounds/door/Handle1.ogg" id="3_6dqce"]
+[ext_resource type="AudioStream" uid="uid://c8aberu51rl5k" path="res://assets/InteractableSounds/door/DoorClose1.ogg" id="4_0rk7u"]
+[ext_resource type="AudioStream" uid="uid://cw410k5rn4jaf" path="res://assets/WinXp/Sounds/Windows XP Startup.wav" id="5_0rk7u"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
 albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
@@ -13,8 +17,17 @@ height = 1.8
 radius = 0.4
 height = 1.8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2uji"]
+bg_color = Color(0, 0, 0, 0.49019608)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 0.49019608)
+
 [node name="ProtoController" type="CharacterBody3D"]
 script = ExtResource("1_ucva2")
+can_freefly = true
 input_left = "move_left"
 input_right = "move_right"
 input_forward = "move_forward"
@@ -38,3 +51,70 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 [node name="SeeCast3D" type="RayCast3D" parent="Head/Camera3D"]
 unique_name_in_owner = true
 transform = Transform3D(0.96349096, 0, 0, 0, 0.06908847, 0.9602344, 0, 1.1190085, -0.059285626, 0, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="InteractLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "Press \"E\" to interact"
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "90"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+custom_minimum_size = Vector2(300, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 199.0
+grow_horizontal = 0
+
+[node name="TaskLabel" type="Label" parent="CanvasLayer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_g2uji")
+text = "Work on your project"
+autowrap_mode = 2
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 90.0
+one_shot = true
+
+[node name="EatAudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_wr06p")
+bus = &"Sound Effects"
+
+[node name="DoorOpenAudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_6dqce")
+bus = &"Sound Effects"
+
+[node name="DoorCloseAudioStreamPlayer2D3" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_0rk7u")
+bus = &"Sound Effects"
+
+[node name="WindowsStartupAudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_0rk7u")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

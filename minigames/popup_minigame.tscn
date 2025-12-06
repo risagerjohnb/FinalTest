@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://w627adlpaehk"]
+[gd_scene load_steps=4 format=3 uid="uid://w627adlpaehk"]
 
 [ext_resource type="Script" uid="uid://bsjusr5231omw" path="res://minigames/popup_minigame.gd" id="1_5s7mg"]
 [ext_resource type="Texture2D" uid="uid://djdx18ngej1r4" path="res://assets/discord-notification-pop-up-on-pc-disappears-after-a-few-v0-eox7kprf8mge1.png" id="2_gf0l2"]
+[ext_resource type="AudioStream" uid="uid://dmy72fdmexjx2" path="res://assets/WinXp/Sounds/Windows XP Recycle.wav" id="3_psrkm"]
 
 [node name="PopupMinigame" type="Control"]
 layout_mode = 3
@@ -29,14 +30,14 @@ metadata/_edit_use_anchors_ = true
 [node name="TitleLabel" type="Label" parent="DiscordNotification"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.6
-anchor_top = 0.814
-anchor_right = 0.6
-anchor_bottom = 0.814
-offset_left = -127.40001
-offset_top = -16.494003
-offset_right = 127.59999
-offset_bottom = 16.505997
+anchor_left = 0.58100003
+anchor_top = 0.591
+anchor_right = 0.58100003
+anchor_bottom = 0.591
+offset_left = -127.48401
+offset_top = -16.511002
+offset_right = 127.51599
+offset_bottom = 16.488998
 size_flags_horizontal = 0
 text = "TitleLabel"
 autowrap_mode = 2
@@ -53,6 +54,11 @@ offset_top = -12.474001
 offset_right = 13.843994
 offset_bottom = 12.525999
 size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
 text = "X"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_psrkm")
+bus = &"Sound Effects"
 
 [connection signal="pressed" from="DiscordNotification/CloseButton" to="." method="_on_close_button_pressed"]

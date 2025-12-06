@@ -102,3 +102,5 @@ offset_top = -8.760071
 offset_right = 45.27997
 offset_bottom = 8.239929
 text = "type this ->"
+
+[connection signal="text_submitted" from="UserinputLineEdit" to="." method="_on_userinput_line_edit_text_submitted"]

@@ -52,18 +52,51 @@ var freeflying : bool = false
 ## IMPORTANT REFERENCES
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
-@onready var interact_label: Label = $"../CanvasLayer/InteractLabel"
+@onready var interact_label: Label = $CanvasLayer/InteractLabel
 
 @onready var apartment_level: Node3D = $"../ApartmentLevel"
-@onready var computer_store_level: Node3D = $"../ComputerStoreLevel"
+@onready var computer_store_level: Node3D = $".."
+
+@onready var crt_monitor: Node3D = $"../CrtMonitor"
+@onready var keyboard: Node3D = $"../keyboard"
+@onready var computer: Node3D = $"../computer"
 
 var computer_screen_scene = preload("res://scenes_and_scripts/computer_screen_level.tscn")
 var computer_screen_instance = null
+@onready var task_label: Label = %TaskLabel
+@onready var time_label: Label = $CanvasLayer/TimeLabel
+@onready var timer: Timer = $Timer
+@onready var greyrat_2: Node3D = $"../ApartmentLevel/Room/greyrat2"
+@onready var eat_audio_stream_player_2d: AudioStreamPlayer2D = $EatAudioStreamPlayer2D
+@onready var door_open_audio_stream_player_2d_2: AudioStreamPlayer2D = $DoorOpenAudioStreamPlayer2D2
+@onready var door_close_audio_stream_player_2d_3: AudioStreamPlayer2D = $DoorCloseAudioStreamPlayer2D3
+@onready var windows_startup_audio_stream_player_2d: AudioStreamPlayer2D = $WindowsStartupAudioStreamPlayer2D
+
+var ate_rat: bool = false
 
 func _ready() -> void:
 	check_input_mappings()
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
+	time_label.hide()
+	if global.entered_computer_store == true:
+		time_label.show()
+		timer.start()
+
+
+func _process(delta: float) -> void:
+	if global.entered_computer_store == true:
+		_update_timer_label()
+		global.current_task = "Collect the computer parts: %s" % global.computer_store_score
+	task_label.text = global.current_task
+
+func _update_timer_label():
+	if timer.time_left > 0.0:
+		time_label.text = "%0.1f" % timer.time_left
+	else:
+		global.is_player_dead = true
+		get_tree().change_scene_to_file("res://scenes_and_scripts/win_lose_screen.tscn")
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Mouse capturing
@@ -83,26 +116,84 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			disable_freefly()
 
+
 func _physics_process(delta: float) -> void:
 	if is_instance_valid(interact_label):
 		interact_label.hide()
 		if %SeeCast3D.is_colliding():
 			var target = %SeeCast3D.get_collider()
-			if target.has_method("_interact") && global.is_finished_computer_level == false:
-				interact_label.text = "Press E to interact"
-				if !is_instance_valid(computer_screen_instance):
+			if target != null:
+				if target.has_method("_interact"):
+					interact_label.text = "Press E to interact"
+					if !is_instance_valid(computer_screen_instance):
+						interact_label.show()
+					if Input.is_action_just_pressed("interact") && !is_instance_valid(computer_screen_instance) && global.is_finished_computer_level == false:
+						windows_startup_audio_stream_player_2d.play()
+						Transition._transition()
+						await Transition.on_transition_finished
+						computer_screen_instance = computer_screen_scene.instantiate()
+						add_child(computer_screen_instance)
+						interact_label.hide()
+						%ProtoController.can_move = false
+						Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+						return
+					elif Input.is_action_just_pressed("interact") && global.is_computer_broken == true:
+						global.current_task = "Go to the computer store"
+						
+						interact_label.hide()
+				if target.has_method("_interact_with_apartment_door") && global.is_finished_computer_level == true:
+					interact_label.text = "Press E to go to the computer store"
 					interact_label.show()
-				if Input.is_action_just_pressed("interact") && !is_instance_valid(computer_screen_instance):
-					computer_screen_instance = computer_screen_scene.instantiate()
-					add_child(computer_screen_instance)
-					interact_label.hide()
-					%ProtoController.can_move = false
-					Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-			if target.has_method("_interact_with_apartment_door") && global.is_finished_computer_level == true:
-				interact_label.text = "Press E to go to the computer store"
-				interact_label.show()
-				if Input.is_action_just_pressed("interact"):
-					get_tree().change_scene_to_file("res://scenes_and_scripts/computer_store_level.tscn")
+					if Input.is_action_just_pressed("interact"):
+						door_open_audio_stream_player_2d_2.play()
+						Transition._transition()
+						await Transition.on_transition_finished
+						get_tree().change_scene_to_file("res://scenes_and_scripts/computer_store_level.tscn")
+						door_close_audio_stream_player_2d_3.play()
+						time_label.show()
+						global.current_task = "Collect the computer parts: %s" % global.computer_store_score
+						global.entered_computer_store = true
+				if target.is_in_group("Collect"):
+					interact_label.text = "Press E to collect"
+					interact_label.show()
+					if Input.is_action_just_pressed("interact"):
+						target.queue_free()
+						global.computer_store_score += 1
+						task_label.text = "You collected: %s / 3" % global.computer_store_score
+						if global.computer_store_score == 3:
+							$"../EnemyArea3D/Timer".start()
+				if target.is_in_group("Pushable"):
+					interact_label.text = "Press E to break wall down"
+					interact_label.show()
+					if Input.is_action_just_pressed("interact"):
+						$"../CSGCombiner3D/Wall8".queue_free()
+				if target.is_in_group("ChangeScene") && global.computer_store_score == 3:
+					interact_label.text = "Press E to escape"
+					interact_label.show()
+					if Input.is_action_just_pressed("interact"):
+						timer.stop()
+						get_tree().change_scene_to_file("res://scenes_and_scripts/win_lose_screen.tscn")
+						Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+				if target.is_in_group("Consume") && global.is_finished_computer_level == true:
+					interact_label.text = "Press E to consume pizza"
+					interact_label.show()
+					if Input.is_action_just_pressed("interact") && is_instance_valid(greyrat_2):
+						interact_label.hide()
+						greyrat_2.queue_free()
+						eat_audio_stream_player_2d.play()
+						global.current_task = "Doomscroll"
+						ate_rat = true
+				if target.is_in_group("Bed") && ate_rat == true:
+					interact_label.text = "Press E to doomscroll"
+					interact_label.show()
+					if Input.is_action_just_pressed("interact"):
+						global.is_computer_broken = true
+						interact_label.hide()
+						Transition._transition()
+						await Transition.on_transition_finished
+						$"../ApartmentLevel/Room/mattress/StaticBody3D".queue_free()
+						global.current_task = "Start programming"
+
 	
 	# If freeflying, handle freefly and nothing else
 	if can_freefly and freeflying:

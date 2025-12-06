@@ -45,21 +45,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var target = word_label.text
-	var typed = userinput_line_edit.text
-	
-	if typed == target:
-		if word_count >= max_word_count:
-			complete_minigame()
-			return
-		
-		userinput_line_edit.text = ""
-		generate_new_message()
-		generate_new_word()
-		return
-	
-	if not target.begins_with(typed):
-		userinput_line_edit.text = ""
+	pass
 
 func generate_new_word() -> void:
 	var selected = words.pick_random()
@@ -81,3 +67,19 @@ func generate_new_message() -> void:
 func complete_minigame() -> void:
 	typing_finished.emit()
 	queue_free()
+
+
+func _on_userinput_line_edit_text_submitted(new_text: String) -> void:
+	var target = word_label.text
+	var typed = userinput_line_edit.text
+	
+	if typed == target:
+		if word_count >= max_word_count:
+			complete_minigame()
+			return
+		
+		userinput_line_edit.text = ""
+		generate_new_message()
+		generate_new_word()
+		return
+	global.current_task = "Open Microsoft Wurd"

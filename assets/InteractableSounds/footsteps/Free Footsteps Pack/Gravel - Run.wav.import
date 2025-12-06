@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://daykft8tufpto"
+path="res://.godot/imported/Gravel - Run.wav-9e5ff6996abbebaad398e2cbedd1fb07.sample"
+
+[deps]
+
+source_file="res://assets/InteractableSounds/footsteps/Free Footsteps Pack/Gravel - Run.wav"
+dest_files=["res://.godot/imported/Gravel - Run.wav-9e5ff6996abbebaad398e2cbedd1fb07.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

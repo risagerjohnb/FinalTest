@@ -3,6 +3,7 @@ extends Control
 var title_labels: Array = ["Steam Message: Waddap bro lets play!", "Blizzard Message: WoW Classic released today", "Discord Message: Hey bro, wtf are u doing? lets play", "Discord Message: Join vc, raid is coming up in 1hr"]
 
 @onready var title_label: Label = $DiscordNotification/TitleLabel
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 signal closed
 # Called when the node enters the scene tree for the first time.
@@ -33,5 +34,10 @@ func _set_random_position():
 	)
 
 func _on_close_button_pressed() -> void:
+	audio_stream_player_2d.play()
+	await audio_stream_player_2d.finished
 	closed.emit()
 	queue_free()
+	global.close_count += 1
+	if global.close_count == 5:
+		global.current_task = "Finally we can start writing"
