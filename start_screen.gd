@@ -15,4 +15,4 @@ func _process(delta: float) -> void:
 func _on_button_pressed() -> void:
 	Transition._transition()
 	await Transition.on_transition_finished
-	get_tree().change_scene_to_file("res://scenes_and_scripts/game.tscn")
+	get_tree().change_scene_to_file("res://scenes_and_scripts/short_introduction.tscn")

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="FinalTest"
-run/main_scene="uid://s12apgyh3p2c"
+run/main_scene="uid://187i5epvi7wq"
 config/features=PackedStringArray("4.5", "Forward Plus")
 run/max_fps=60
 config/icon="res://icon.svg"
