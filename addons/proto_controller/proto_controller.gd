@@ -73,6 +73,7 @@ var computer_screen_instance = null
 @onready var windows_startup_audio_stream_player_2d: AudioStreamPlayer2D = $WindowsStartupAudioStreamPlayer2D
 @onready var pick_up_sound: AudioStreamPlayer2D = $PickUpSound
 @onready var computer_broken_sound: AudioStreamPlayer2D = $ComputerBrokenSound
+
 var can_go_to_computer_store: bool = false
 var ate_rat: bool = false
 
@@ -84,7 +85,6 @@ func _ready() -> void:
 	if global.entered_computer_store == true:
 		time_label.show()
 		timer.start()
-
 
 func _process(delta: float) -> void:
 	if global.entered_computer_store == true:
@@ -154,7 +154,7 @@ func _physics_process(delta: float) -> void:
 						get_tree().change_scene_to_file("res://scenes_and_scripts/computer_store_level.tscn")
 						door_close_audio_stream_player_2d_3.play()
 						time_label.show()
-						global.current_task = "Collect the computer parts: %s" % global.computer_store_score
+						global.current_task = "Collect the computer parts: %s / 3" % global.computer_store_score
 						global.entered_computer_store = true
 				if target.is_in_group("Collect"):
 					interact_label.text = "Press E to collect"
@@ -185,7 +185,7 @@ func _physics_process(delta: float) -> void:
 						interact_label.hide()
 						greyrat_2.queue_free()
 						eat_audio_stream_player_2d.play()
-						global.current_task = "Doomscroll"
+						global.current_task = "Doomscroll on bed"
 						ate_rat = true
 				if target.is_in_group("Bed") && ate_rat == true:
 					interact_label.text = "Press E to doomscroll"
