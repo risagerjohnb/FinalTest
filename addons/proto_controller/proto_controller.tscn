@@ -1,10 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://bs72ogkvdd7d6"]
+[gd_scene load_steps=12 format=3 uid="uid://bs72ogkvdd7d6"]
 
 [ext_resource type="Script" uid="uid://cx53k3poufp0b" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
 [ext_resource type="AudioStream" uid="uid://dd7hathyxhqb3" path="res://assets/InteractableSounds/food/Bite.wav" id="2_wr06p"]
 [ext_resource type="AudioStream" uid="uid://chbfotr03fyco" path="res://assets/InteractableSounds/door/Handle1.ogg" id="3_6dqce"]
 [ext_resource type="AudioStream" uid="uid://c8aberu51rl5k" path="res://assets/InteractableSounds/door/DoorClose1.ogg" id="4_0rk7u"]
 [ext_resource type="AudioStream" uid="uid://cw410k5rn4jaf" path="res://assets/WinXp/Sounds/Windows XP Startup.wav" id="5_0rk7u"]
+[ext_resource type="AudioStream" uid="uid://c7smmu6mv0gqb" path="res://assets/Zipper up.wav" id="6_h60nn"]
+[ext_resource type="AudioStream" uid="uid://bkks48xhcp6qs" path="res://assets/DSGNBoom_Classic_VZ_GN.wav" id="7_ujot4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
 albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
@@ -116,5 +118,14 @@ bus = &"Sound Effects"
 
 [node name="WindowsStartupAudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_0rk7u")
+bus = &"Sound Effects"
+
+[node name="PickUpSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_h60nn")
+bus = &"Sound Effects"
+
+[node name="ComputerBrokenSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_ujot4")
+bus = &"Sound Effects"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

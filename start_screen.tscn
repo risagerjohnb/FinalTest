@@ -1,0 +1,215 @@
+[gd_scene load_steps=31 format=3 uid="uid://187i5epvi7wq"]
+
+[ext_resource type="Script" uid="uid://cal4p41wghgia" path="res://start_screen.gd" id="1_iyljw"]
+[ext_resource type="Texture2D" uid="uid://cr14i3y4ix0j3" path="res://assets/Wood_12-128x128.png" id="1_p6lis"]
+[ext_resource type="Texture2D" uid="uid://bo7ad4fjqabwj" path="res://assets/Plaster_15-128x128.png" id="2_iyljw"]
+[ext_resource type="Texture2D" uid="uid://5igsfxbtvjhx" path="res://assets/Brick_15-128x128.png" id="3_gw3jj"]
+[ext_resource type="Texture2D" uid="uid://c07ae65ybq37k" path="res://assets/Wood_02-128x128.png" id="4_xkl77"]
+[ext_resource type="PackedScene" uid="uid://c51now14ekadv" path="res://assets/PSX Computer asset pack/fbx/CrtMonitor.fbx" id="5_tjtrp"]
+[ext_resource type="PackedScene" uid="uid://dijllakxd8y2w" path="res://assets/PSX Computer asset pack/fbx/desk.fbx" id="6_mjff7"]
+[ext_resource type="PackedScene" uid="uid://cj6r2thl13uoo" path="res://assets/PSX Computer asset pack/fbx/computer.fbx" id="7_vda85"]
+[ext_resource type="PackedScene" uid="uid://dbg3nnjcgw7u5" path="res://assets/PSX Computer asset pack/fbx/keyboard.fbx" id="8_nquoq"]
+[ext_resource type="PackedScene" uid="uid://bb5gtr8bxy6i0" path="res://assets/PSX Computer asset pack/fbx/disk.fbx" id="9_455ai"]
+[ext_resource type="PackedScene" uid="uid://b8nhf71np5woe" path="res://assets/PSX Computer asset pack/fbx/mouse.fbx" id="10_5j00k"]
+[ext_resource type="PackedScene" uid="uid://dt52b6ni2d1i2" path="res://assets/greyrat.glb" id="11_ybp1i"]
+[ext_resource type="PackedScene" uid="uid://bgctkuqp0ej6l" path="res://assets/cuboy - pepperoni pizza/FBX files/pepperoni slice 2.fbx" id="12_57oka"]
+[ext_resource type="PackedScene" uid="uid://ep3odq2rjeq8" path="res://assets/PSX-Derelict-Furniture-Standard/fbx/mattress.fbx" id="13_ffkh1"]
+[ext_resource type="PackedScene" uid="uid://783tipk7ic02" path="res://assets/PSX-Derelict-Furniture-Standard/fbx/shelf.fbx" id="14_vlpvp"]
+[ext_resource type="PackedScene" uid="uid://cfp7l8uyjnuom" path="res://assets/PSX-Derelict-Furniture-Standard/fbx/vase.fbx" id="15_g1g45"]
+[ext_resource type="PackedScene" uid="uid://brtejvet3bx43" path="res://assets/PSX-Derelict-Furniture-Standard/fbx/fridge.fbx" id="16_uorgu"]
+[ext_resource type="PackedScene" uid="uid://6r3tqmh6xloc" path="res://assets/PSX-Derelict-Furniture-Standard/fbx/chair.fbx" id="17_i05yn"]
+[ext_resource type="PackedScene" uid="uid://dpysxvkh4u308" path="res://assets/Buildings/Models/Buildings.fbx" id="18_f15wb"]
+[ext_resource type="AudioStream" uid="uid://ccdgl2ikic7au" path="res://assets/Ambience/Rain_Heavy.wav" id="19_r2kxg"]
+[ext_resource type="PackedScene" uid="uid://cveacp2ptgxn0" path="res://assets/Characters_psx/Models/Male/Character_32.fbx" id="20_t7sab"]
+[ext_resource type="PackedScene" uid="uid://dd80q1qoi32h" path="res://assets/Characters_psx/Models/Male/Character_03.fbx" id="22_gw3jj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibpju"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_f7dim"]
+sky_material = SubResource("ProceduralSkyMaterial_ibpju")
+
+[sub_resource type="Environment" id="Environment_okywe"]
+background_mode = 1
+sky = SubResource("Sky_f7dim")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gb1wl"]
+albedo_texture = ExtResource("1_p6lis")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oetrb"]
+albedo_texture = ExtResource("2_iyljw")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mryje"]
+albedo_texture = ExtResource("3_gw3jj")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mvyht"]
+albedo_texture = ExtResource("4_xkl77")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cy3ne"]
+
+[node name="StartScreen" type="Node3D"]
+script = ExtResource("1_iyljw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.9747612, -0.009348742, 0.22305423, 0, 0.99912286, 0.041875653, -0.22325005, 0.040818762, -0.97390616, 0, 0, 0)
+light_color = Color(0.98039216, 0.8392157, 0.64705884, 1)
+light_energy = 0.1
+shadow_enabled = true
+directional_shadow_max_distance = 163.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_okywe")
+
+[node name="Floor" type="CSGBox3D" parent="."]
+use_collision = true
+size = Vector3(5, 0.5, 5)
+material = SubResource("StandardMaterial3D_gb1wl")
+
+[node name="Room" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Roof" type="CSGBox3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3315644, 0)
+size = Vector3(5, 0.5, 5)
+material = SubResource("StandardMaterial3D_oetrb")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3555357, 1.7489355, 0)
+size = Vector3(0.25, 3, 5)
+material = SubResource("StandardMaterial3D_mryje")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3664806, 1.7489355, 0)
+size = Vector3(0.25, 3, 5)
+material = SubResource("StandardMaterial3D_mryje")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Room"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.0198133, 1.7489355, -2.3857727)
+size = Vector3(0.25, 3, 4.545288)
+material = SubResource("StandardMaterial3D_mryje")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Room"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.0198133, 1.7489355, 2.3609223)
+size = Vector3(0.25, 3, 4.545288)
+material = SubResource("StandardMaterial3D_mryje")
+
+[node name="Window" type="CSGBox3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.344306, 1.6452994, 1.0788417)
+operation = 2
+size = Vector3(0.45, 1, 2)
+
+[node name="Door" type="CSGBox3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.388472, 1.4927682, 1.2795906)
+size = Vector3(0.4827881, 3.00354, 1.4980469)
+material = SubResource("StandardMaterial3D_mvyht")
+
+[node name="CrtMonitor" parent="Room" instance=ExtResource("5_tjtrp")]
+transform = Transform3D(-0.99619466, 0, 0.08715563, 0, 1, 0, -0.08715563, 0, -0.99619466, -1.6502347, 1.0236442, 1.8291978)
+
+[node name="desk" parent="Room" instance=ExtResource("6_mjff7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3843606, 0.24418497, 1.6661115)
+
+[node name="computer" parent="Room" instance=ExtResource("7_vda85")]
+transform = Transform3D(-0.99565834, 0, -0.093083054, 0, 1, 0, 0.093083054, 0, -0.99565834, -0.80634856, 0.9864836, 1.5930712)
+
+[node name="keyboard" parent="Room" instance=ExtResource("8_nquoq")]
+transform = Transform3D(-0.99922216, 0, 0.03943413, 0, 1, 0, -0.03943413, 0, -0.99922216, -1.6442404, 1.0010649, 1.4393513)
+
+[node name="disk" parent="Room" instance=ExtResource("9_455ai")]
+transform = Transform3D(0.9999963, 0, -0.0027227104, 0, 1, 0, 0.0027227104, 0, 0.9999963, -0.8712962, 1.6011575, 1.4417591)
+
+[node name="mouse" parent="Room" instance=ExtResource("10_5j00k")]
+transform = Transform3D(-0.16503036, 0, 0.9862885, 0, 1, 0, -0.9862885, 0, -0.16503036, -1.9875243, 1.0095739, 1.3991024)
+
+[node name="keyboard2" parent="Room" instance=ExtResource("8_nquoq")]
+transform = Transform3D(-0.014084394, 0, -0.9999008, 0, 1, 0, 0.9999008, 0, -0.014084394, -1.2109717, 1.0031589, 1.7603569)
+
+[node name="keyboard3" parent="Room" instance=ExtResource("8_nquoq")]
+transform = Transform3D(0.19493622, 0, -0.980816, 0, 1, 0, 0.980816, 0, 0.19493622, -1.2109717, 1.036495, 1.7603569)
+
+[node name="keyboard4" parent="Room" instance=ExtResource("8_nquoq")]
+transform = Transform3D(0.021238998, 0, -0.9997745, 0, 1, 0, 0.9997745, 0, 0.021238998, -1.2109717, 1.0865091, 1.7603569)
+
+[node name="keyboard5" parent="Room" instance=ExtResource("8_nquoq")]
+transform = Transform3D(0.008901, 0, -0.9999604, 0, 1, 0, 0.9999604, 0, 0.008901, -1.2109717, 1.1964175, 1.7603569)
+
+[node name="keyboard6" parent="Room" instance=ExtResource("8_nquoq")]
+transform = Transform3D(0.11145153, 0, -0.9937699, 0, 1, 0, 0.9937699, 0, 0.11145153, -1.2109717, 1.1422664, 1.7603569)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9701195, 0)
+light_energy = 0.143
+
+[node name="greyrat2" parent="Room" instance=ExtResource("11_ybp1i")]
+transform = Transform3D(-0.10899497, 0, 0.48797548, 0, 0.5, 0, -0.48797548, 0, -0.10899497, -1.1765311, 0.3147496, 1.917829)
+
+[node name="pepperoni slice 2" parent="Room" instance=ExtResource("12_57oka")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6851203, 0.25000003, 1.8160346)
+
+[node name="mattress" parent="Room" instance=ExtResource("13_ffkh1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1958888, 0.2500003, -1.6704351)
+
+[node name="shelf" parent="Room" instance=ExtResource("14_vlpvp")]
+transform = Transform3D(-0.07670165, 0, 0.9970541, 0, 1, 0, -0.9970541, 0, -0.07670165, 0.035395622, 0.25000006, 1.9816333)
+
+[node name="vase" parent="Room" instance=ExtResource("15_g1g45")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3869982, 1.1405963, 0.30583787)
+
+[node name="fridge" parent="Room" instance=ExtResource("16_uorgu")]
+transform = Transform3D(-0.99997973, 0, -0.006370418, 0, 1, 0, 0.006370418, 0, -0.99997973, 1.7891313, 0.2462135, -1.7724447)
+
+[node name="chair" parent="Room" instance=ExtResource("17_i05yn")]
+transform = Transform3D(0.63780046, 0, -0.7702016, 0, 1, 0, 0.7702016, 0, 0.63780046, -1.8824685, 0.25049314, 0.5782168)
+
+[node name="Buildings" parent="." instance=ExtResource("18_f15wb")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -73.36286, -11.997107, 1.314476)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(0.9999482, 0, -8.242296e-13, 0, 1, 0, 8.242296e-13, 0, 0.9999482, 0.55406296, 0, 17.803238)
+size = Vector3(146.0965, 0.40454102, 107.90869)
+material = SubResource("StandardMaterial3D_cy3ne")
+
+[node name="RainHeavyAudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_r2kxg")
+bus = &"Ambience"
+
+[node name="Character_33" parent="." instance=ExtResource("20_t7sab")]
+transform = Transform3D(-0.8546075, 0.33976024, 0.39269447, 0.3681426, 0.9297636, -0.0032576923, -0.36621985, 0.14178349, -0.9196633, -13.101966, -10.480089, 13.701681)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.78912705, -0.04877156, 0.61229074, 0.09673146, 0.97453576, 0.2022945, -0.60656536, 0.21886383, -0.76431483, 1.5733461, 2.3249552, -1.3497801)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -27.0
+offset_right = 44.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "FINAL TEST"
+
+[node name="Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Start Game"
+
+[node name="Character_03" parent="." instance=ExtResource("22_gw3jj")]
+transform = Transform3D(-0.44269577, 0, 0.45669296, 0, 0.42653003, 0, -0.896672, 0, -0.22547375, -1.3378733, 0.23348916, 0.30799162)
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]

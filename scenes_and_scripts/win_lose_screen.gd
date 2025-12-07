@@ -14,11 +14,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
-func _on_retry_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes_and_scripts/game.tscn")
-
-
 func _on_main_menu_button_pressed() -> void:
 	pass # Replace with function body.
 

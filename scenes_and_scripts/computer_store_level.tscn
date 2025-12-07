@@ -1,12 +1,19 @@
-[gd_scene load_steps=17 format=3 uid="uid://baoxpaqq3ru75"]
+[gd_scene load_steps=31 format=3 uid="uid://baoxpaqq3ru75"]
 
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_2k0wd"]
 [ext_resource type="Script" uid="uid://ccgepyvp70kmb" path="res://scenes_and_scripts/computer_store_level.gd" id="1_xir8j"]
+[ext_resource type="Texture2D" uid="uid://brybt5fmk3kvo" path="res://assets/Metal_18-128x128.png" id="2_aw0li"]
 [ext_resource type="PackedScene" uid="uid://cj6r2thl13uoo" path="res://assets/PSX Computer asset pack/fbx/computer.fbx" id="3_57n4d"]
+[ext_resource type="Texture2D" uid="uid://ceykqn26a7mgh" path="res://assets/Brick_06-128x128.png" id="3_qu1uc"]
 [ext_resource type="PackedScene" uid="uid://c51now14ekadv" path="res://assets/PSX Computer asset pack/fbx/CrtMonitor.fbx" id="4_ecbxk"]
+[ext_resource type="Texture2D" uid="uid://bt20nd0y0uadq" path="res://assets/Wood_07-128x128.png" id="4_tr3ob"]
 [ext_resource type="PackedScene" uid="uid://dbg3nnjcgw7u5" path="res://assets/PSX Computer asset pack/fbx/keyboard.fbx" id="5_6unxg"]
+[ext_resource type="Texture2D" uid="uid://ddtl7j00eiem2" path="res://assets/Wood_10-128x128.png" id="5_xcb7l"]
+[ext_resource type="Texture2D" uid="uid://cr14i3y4ix0j3" path="res://assets/Wood_12-128x128.png" id="6_54scl"]
 [ext_resource type="PackedScene" uid="uid://cveacp2ptgxn0" path="res://assets/Characters_psx/Models/Male/Character_32.fbx" id="6_csqb1"]
 [ext_resource type="Script" uid="uid://ccrlhfxmyx4hd" path="res://scenes_and_scripts/enemy_area_3d.gd" id="7_pjanj"]
+[ext_resource type="AudioStream" uid="uid://chdx6a4tjyn8f" path="res://assets/Ghost chior.wav" id="13_qu1uc"]
+[ext_resource type="AudioStream" uid="uid://vd8kj1y06pk8" path="res://assets/Synths.ogg" id="14_qu1uc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jdq6g"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -20,8 +27,35 @@ background_mode = 1
 sky = SubResource("Sky_2k0wd")
 tonemap_mode = 2
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l0fay"]
+albedo_texture = ExtResource("2_aw0li")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q70us"]
+albedo_texture = ExtResource("3_qu1uc")
+uv1_triplanar = true
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_hqphl"]
 size = Vector3(0.66845703, 2.0666885, 2.038025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3kwv0"]
+albedo_texture = ExtResource("4_tr3ob")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tr3ob"]
+albedo_texture = ExtResource("5_xcb7l")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qwi14"]
+albedo_texture = ExtResource("5_xcb7l")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qu1uc"]
+albedo_texture = ExtResource("6_54scl")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fsjn4"]
+albedo_texture = ExtResource("6_54scl")
+uv1_triplanar = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lr2fv"]
 size = Vector3(2.2574463, 4.9978027, 1.164917)
@@ -52,6 +86,7 @@ environment = SubResource("Environment_3qhk1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3862305, 0, 7.9336243)
 use_collision = true
 size = Vector3(27.77246, 0.5, 30.867249)
+material = SubResource("StandardMaterial3D_l0fay")
 
 [node name="Roof" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3862305, 6.253192, 7.9336243)
@@ -66,21 +101,25 @@ use_collision = true
 [node name="Wall1" type="CSGBox3D" parent="CSGCombiner3D"]
 use_collision = true
 size = Vector3(0.5, 7.5, 24.643188)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="Wall6" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.743585, 0, 2.1654358)
 use_collision = true
 size = Vector3(0.5, 7.5, 20.312317)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="Wall7" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.945705, 0, 3.874874)
 use_collision = true
 size = Vector3(0.5, 7.5, 23.012672)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="Wall8" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.969141, 0, -9.739086)
 use_collision = true
 size = Vector3(0.5, 7.5, 4.2692246)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="CSGCombiner3D/Wall8" groups=["Pushable"]]
 
@@ -92,86 +131,103 @@ shape = SubResource("BoxShape3D_hqphl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.016325, 0, 2.9916077)
 use_collision = true
 size = Vector3(0.5, 7.5, 30.626404)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="Wall2" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.489225, 0, 3.004425)
 use_collision = true
 size = Vector3(0.5, 7.5, 30.652039)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="Wall3" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.277784, 0, 2.3532133)
 use_collision = true
 size = Vector3(0.5, 7.5, 15)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="Wall9" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.3988166, 0, 12.038235)
 use_collision = true
 size = Vector3(0.5, 7.5, 18.757935)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="Wall11" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6566052, 0, 15.02301)
 use_collision = true
 size = Vector3(0.5, 7.5, 21.340881)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="Wall10" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.7533698, 0, 18.024738)
 use_collision = true
 size = Vector3(0.5, 7.5, 28.048828)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="Wall4" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.78605413, 0, -12.081345)
 use_collision = true
 size = Vector3(0.5, 7.5, 27.98346)
+material = SubResource("StandardMaterial3D_q70us")
 
 [node name="Shelf3" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.762159, -1.0772095, -11.70151)
 use_collision = true
 size = Vector3(0.5, 2.845581, 8.255859)
+material = SubResource("StandardMaterial3D_3kwv0")
 
 [node name="Shelf4" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.7621589, -1.0772095, -9.252879)
 use_collision = true
 size = Vector3(0.5, 2.845581, 6.5792236)
+material = SubResource("StandardMaterial3D_3kwv0")
 
 [node name="BiggerShelf1" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 8.657911, -0.20700073, 4.9564123)
 use_collision = true
 size = Vector3(0.5, 4.5859985, 12.047363)
+material = SubResource("StandardMaterial3D_tr3ob")
 
 [node name="BiggerShelf2" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.762159, -0.20700073, 7.4967384)
 use_collision = true
 size = Vector3(0.5, 4.5859985, 8.255859)
+material = SubResource("StandardMaterial3D_tr3ob")
 
 [node name="BiggerShelf3" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.762159, -0.20700073, 10.1842785)
 use_collision = true
 size = Vector3(0.5, 4.5859985, 8.255859)
+material = SubResource("StandardMaterial3D_tr3ob")
 
 [node name="BiggerShelf4" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 10.762159, -0.20700073, 8.856924)
 use_collision = true
 size = Vector3(0.5, 4.5859985, 3.150879)
+material = SubResource("StandardMaterial3D_tr3ob")
 
 [node name="BiggerShelf5" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.872252, -0.20700073, 11.0883465)
 use_collision = true
 size = Vector3(0.5, 4.5859985, 2.2019043)
+material = SubResource("StandardMaterial3D_tr3ob")
 
 [node name="Shelf2" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.762159, -1.0772095, -9.08481)
 use_collision = true
 size = Vector3(0.5, 2.845581, 8.255859)
+material = SubResource("StandardMaterial3D_3kwv0")
 
 [node name="Shelf1" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.762159, -1.0772095, -6.005298)
 use_collision = true
 size = Vector3(0.5, 2.845581, 8.255859)
+material = SubResource("StandardMaterial3D_3kwv0")
 
 [node name="Counter" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.019898, -1.2380753, -0.6156125)
 use_collision = true
 size = Vector3(1.2910156, 2.5238495, 4.5703125)
+material = SubResource("StandardMaterial3D_qwi14")
 
 [node name="DoorWay" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.615072, -0.27721143, 2.2835073)
@@ -184,6 +240,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.08
 operation = 2
 use_collision = true
 size = Vector3(1.9932861, 4.092758, 0.83117676)
+material = SubResource("StandardMaterial3D_qu1uc")
 
 [node name="DoorWay3" type="CSGBox3D" parent="CSGCombiner3D"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.925463, -0.108878374, -10.684178)
@@ -194,43 +251,53 @@ size = Vector3(1.0582886, 0.84838486, 0.83117676)
 [node name="OmniLight3D" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.743193, 3.2275722, -3.7774162)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 1.762
+light_energy = 1.952
 omni_range = 12.32
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.743193, 3.2275722, 6.5221977)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 1.762
+light_energy = 0.333
 omni_range = 12.32
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8210988, 3.2275722, 0.37214947)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 1.762
+light_energy = 0.333
 omni_range = 12.32
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.174352, 3.2275722, -8.5843315)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 1.762
+light_energy = 0.333
 omni_range = 12.32
 
 [node name="OmniLight3D5" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.174352, 3.2275722, 13.565353)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 1.762
+light_energy = 0.333
 omni_range = 12.32
 
 [node name="OmniLight3D6" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.524143, 3.2275722, 16.729218)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 1.762
+light_energy = 0.333
 omni_range = 12.32
+
+[node name="Label3D" type="Label3D" parent="CSGCombiner3D"]
+transform = Transform3D(-0.99979967, 0, 0.020017691, 0, 1, 0, -0.020017691, 0, -0.99979967, 7.1247625, 1.0806077, 0.72282505)
+text = "Welcome to my shop!
+Please dont go in the back. I have not finished cleaning up"
+
+[node name="Label3D2" type="Label3D" parent="CSGCombiner3D"]
+transform = Transform3D(0.01087065, -0.12765318, -0.9917593, 0.0013991197, 0.99181885, -0.12764554, 0.99994, 0, 0.010960318, -9.815563, 0.56548905, -8.876666)
+text = "Weak wall"
 
 [node name="Door" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3693514, 1.8070679, -7.204751)
 use_collision = true
 size = Vector3(1.9932861, 4.6141357, 0.83117676)
+material = SubResource("StandardMaterial3D_fsjn4")
 
 [node name="DoorActivator" type="StaticBody3D" parent="Door" groups=["ChangeScene"]]
 
@@ -247,7 +314,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8674774, 1.385221, -6.1459
 shape = SubResource("BoxShape3D_pjanj")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="CrtMonitor"]
-transform = Transform3D(1, 0, 0, 0, 0.004258576, 0.99999094, 0, -0.99999094, 0.004258576, 0.043158054, 2.7122474, -0.10396719)
+transform = Transform3D(1, 0, 0, 0, 0.004258576, 0.99999094, 0, -0.99999094, 0.004258576, -0.01674366, 1.2182598, 0.06860781)
 light_color = Color(1, 1, 0.4117647, 1)
 
 [node name="keyboard" parent="." instance=ExtResource("5_6unxg")]
@@ -259,7 +326,7 @@ transform = Transform3D(-0.0132640675, 0, 0.99991214, 0, 1, 0, -0.99991214, 0, -
 shape = SubResource("BoxShape3D_hjkuu")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="keyboard"]
-transform = Transform3D(0.9999999, 9.313226e-10, -3.637979e-12, 0, 0.0042585754, 0.99999094, 9.313226e-10, -0.9999908, 0.0042585745, -0.35625362, 2.7122474, 0.18954444)
+transform = Transform3D(0.9999999, 3.7252903e-09, -1.4551915e-11, 0, 0.0042585754, 0.99999094, 3.7252903e-09, -0.9999908, 0.0042585745, 0.03766918, 1.0787848, 0.2662952)
 light_color = Color(1, 1, 0.4117647, 1)
 
 [node name="computer" parent="." instance=ExtResource("3_57n4d")]
@@ -271,7 +338,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.41492, 1.8066502, -5.8098
 shape = SubResource("BoxShape3D_csqb1")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="computer"]
-transform = Transform3D(1, 0, 0, 0, 0.004258576, 0.99999094, 0, -0.99999094, 0.004258576, -0.36956978, 2.7122474, 1.1932683)
+transform = Transform3D(1, 0, 0, 0, 0.004258576, 0.99999094, 0, -0.99999094, 0.004258576, 0.09630585, 1.5907733, 0.5034003)
 light_color = Color(1, 1, 0.4117647, 1)
 
 [node name="ProtoController" parent="." groups=["Player"] instance=ExtResource("1_2k0wd")]
@@ -322,7 +389,13 @@ shape = SubResource("BoxShape3D_f3vn5")
 wait_time = 10.0
 one_shot = true
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="EnemyArea3D"]
+stream = ExtResource("13_qu1uc")
+bus = &"Sound Effects"
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_qu1uc")
+bus = &"Music"
 
 [connection signal="body_entered" from="EnemyArea3D" to="EnemyArea3D" method="_on_body_entered"]
 [connection signal="timeout" from="EnemyArea3D/Timer" to="EnemyArea3D" method="_on_timer_timeout"]

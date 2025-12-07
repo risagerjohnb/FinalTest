@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://dxkpf5jouw1k8"]
+[gd_scene load_steps=36 format=3 uid="uid://dxkpf5jouw1k8"]
 
 [ext_resource type="Script" uid="uid://d2ehmv4akg7ay" path="res://scenes_and_scripts/computer_interaction.gd" id="1_f7dim"]
 [ext_resource type="PackedScene" uid="uid://c51now14ekadv" path="res://assets/PSX Computer asset pack/fbx/CrtMonitor.fbx" id="1_m43nw"]
@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://brtejvet3bx43" path="res://assets/PSX-Derelict-Furniture-Standard/fbx/fridge.fbx" id="12_t5nsp"]
 [ext_resource type="PackedScene" uid="uid://6r3tqmh6xloc" path="res://assets/PSX-Derelict-Furniture-Standard/fbx/chair.fbx" id="13_mg0pm"]
 [ext_resource type="AudioStream" uid="uid://ccdgl2ikic7au" path="res://assets/Ambience/Rain_Heavy.wav" id="18_06577"]
+[ext_resource type="PackedScene" uid="uid://cveacp2ptgxn0" path="res://assets/Characters_psx/Models/Male/Character_32.fbx" id="23_6rgxd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibpju"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -217,4 +218,7 @@ material = SubResource("StandardMaterial3D_cy3ne")
 
 [node name="RainHeavyAudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("18_06577")
-bus = &"Sound Effects"
+bus = &"Ambience"
+
+[node name="Character_33" parent="." instance=ExtResource("23_6rgxd")]
+transform = Transform3D(-0.8546075, 0.33976024, 0.39269447, 0.3681426, 0.9297636, -0.0032576923, -0.36621985, 0.14178349, -0.9196633, -13.101966, -10.480089, 13.701681)

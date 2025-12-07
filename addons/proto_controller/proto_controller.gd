@@ -71,7 +71,9 @@ var computer_screen_instance = null
 @onready var door_open_audio_stream_player_2d_2: AudioStreamPlayer2D = $DoorOpenAudioStreamPlayer2D2
 @onready var door_close_audio_stream_player_2d_3: AudioStreamPlayer2D = $DoorCloseAudioStreamPlayer2D3
 @onready var windows_startup_audio_stream_player_2d: AudioStreamPlayer2D = $WindowsStartupAudioStreamPlayer2D
-
+@onready var pick_up_sound: AudioStreamPlayer2D = $PickUpSound
+@onready var computer_broken_sound: AudioStreamPlayer2D = $ComputerBrokenSound
+var can_go_to_computer_store: bool = false
 var ate_rat: bool = false
 
 func _ready() -> void:
@@ -138,10 +140,11 @@ func _physics_process(delta: float) -> void:
 						Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 						return
 					elif Input.is_action_just_pressed("interact") && global.is_computer_broken == true:
-						global.current_task = "Go to the computer store"
-						
+						computer_broken_sound.play()
+						global.current_task = "Computer broke down! Go to the computer store"
+						can_go_to_computer_store = true
 						interact_label.hide()
-				if target.has_method("_interact_with_apartment_door") && global.is_finished_computer_level == true:
+				if target.has_method("_interact_with_apartment_door") && can_go_to_computer_store == true:
 					interact_label.text = "Press E to go to the computer store"
 					interact_label.show()
 					if Input.is_action_just_pressed("interact"):
@@ -158,6 +161,7 @@ func _physics_process(delta: float) -> void:
 					interact_label.show()
 					if Input.is_action_just_pressed("interact"):
 						target.queue_free()
+						pick_up_sound.play()
 						global.computer_store_score += 1
 						task_label.text = "You collected: %s / 3" % global.computer_store_score
 						if global.computer_store_score == 3:

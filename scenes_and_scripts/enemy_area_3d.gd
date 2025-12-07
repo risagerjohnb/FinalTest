@@ -1,7 +1,8 @@
 extends Area3D
 
 @export var speed: float = 3.0
-
+@onready var audio_stream_player_3d: AudioStreamPlayer3D = $AudioStreamPlayer3D
+var is_spawned: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.hide()
@@ -10,6 +11,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if global.computer_store_score == 3:
+		if not audio_stream_player_3d.playing and is_spawned == false:
+			audio_stream_player_3d.play()
+			is_spawned = true
 		self.show()
 		self.monitoring = true
 		translate(-transform.basis.z * speed * delta)
