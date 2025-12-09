@@ -1,10 +1,11 @@
-[gd_scene load_steps=31 format=3 uid="uid://baoxpaqq3ru75"]
+[gd_scene load_steps=33 format=3 uid="uid://baoxpaqq3ru75"]
 
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_2k0wd"]
 [ext_resource type="Script" uid="uid://ccgepyvp70kmb" path="res://scenes_and_scripts/computer_store_level.gd" id="1_xir8j"]
 [ext_resource type="Texture2D" uid="uid://brybt5fmk3kvo" path="res://assets/Metal_18-128x128.png" id="2_aw0li"]
 [ext_resource type="PackedScene" uid="uid://cj6r2thl13uoo" path="res://assets/PSX Computer asset pack/fbx/computer.fbx" id="3_57n4d"]
 [ext_resource type="Texture2D" uid="uid://ceykqn26a7mgh" path="res://assets/Brick_06-128x128.png" id="3_qu1uc"]
+[ext_resource type="Texture2D" uid="uid://bo7ad4fjqabwj" path="res://assets/Plaster_15-128x128.png" id="3_tr3ob"]
 [ext_resource type="PackedScene" uid="uid://c51now14ekadv" path="res://assets/PSX Computer asset pack/fbx/CrtMonitor.fbx" id="4_ecbxk"]
 [ext_resource type="Texture2D" uid="uid://bt20nd0y0uadq" path="res://assets/Wood_07-128x128.png" id="4_tr3ob"]
 [ext_resource type="PackedScene" uid="uid://dbg3nnjcgw7u5" path="res://assets/PSX Computer asset pack/fbx/keyboard.fbx" id="5_6unxg"]
@@ -30,6 +31,9 @@ tonemap_mode = 2
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l0fay"]
 albedo_texture = ExtResource("2_aw0li")
 uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xcb7l"]
+albedo_texture = ExtResource("3_tr3ob")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q70us"]
 albedo_texture = ExtResource("3_qu1uc")
@@ -90,9 +94,9 @@ material = SubResource("StandardMaterial3D_l0fay")
 
 [node name="Roof" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3862305, 6.253192, 7.9336243)
-visible = false
 use_collision = true
 size = Vector3(27.77246, 0.5, 30.867249)
+material = SubResource("StandardMaterial3D_xcb7l")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2457213, 2.344968, 4.845886)
@@ -257,31 +261,31 @@ omni_range = 12.32
 [node name="OmniLight3D2" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.743193, 3.2275722, 6.5221977)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 0.333
+light_energy = 0.145
 omni_range = 12.32
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8210988, 3.2275722, 0.37214947)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 0.333
+light_energy = 0.145
 omni_range = 12.32
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.174352, 3.2275722, -8.5843315)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 0.333
+light_energy = 0.145
 omni_range = 12.32
 
 [node name="OmniLight3D5" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.174352, 3.2275722, 13.565353)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 0.333
+light_energy = 0.145
 omni_range = 12.32
 
 [node name="OmniLight3D6" type="OmniLight3D" parent="CSGCombiner3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.524143, 3.2275722, 16.729218)
 light_color = Color(0.84608996, 0.84608996, 0.84608996, 1)
-light_energy = 0.333
+light_energy = 0.145
 omni_range = 12.32
 
 [node name="Label3D" type="Label3D" parent="CSGCombiner3D"]
